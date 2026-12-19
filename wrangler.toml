@@ -9,7 +9,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "station51-cad"
-database_id = "efc4b3b2-9ba3-4352-9590-ac8d60594831""
+database_id = "efc4b3b2-9ba3-4352-9590-ac8d60594831"
 
 [triggers]
 crons = ["* * * * *"]
