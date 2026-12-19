@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plymouth Township Fire Company | Dispatch CAD</title>
+<style>
+:root{--bg:#0b1018;--panel:#131c28;--panel2:#192536;--line:#29384b;--text:#edf3fa;--muted:#9aabbd;--red:#d83b36;--red2:#a92320;--green:#35bd83;--amber:#e6aa45;--blue:#69a9e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{background:#111a26;border-bottom:1px solid var(--line);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}.crest{width:48px;height:48px;border-radius:12px;background:linear-gradient(145deg,#ed5148,#9e211e);display:grid;place-items:center;font-size:24px;font-weight:900;box-shadow:0 6px 20px #0005}
+h1{font-size:19px;margin:0;letter-spacing:.3px}header p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.status{display:flex;align-items:center;gap:8px;color:#a9e9ce;font-size:12px;font-weight:700;letter-spacing:1px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #35bd8380}
+main{max-width:1280px;margin:auto;padding:22px;display:grid;gap:18px}
+.topgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;min-width:0}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:0 0 14px}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px}.sub{color:var(--muted);font-size:12px}
+.controlrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+input[type=range]{width:100%;accent-color:var(--red);margin:14px 0 4px}
+.stepper{display:flex;align-items:center;gap:10px}.stepper button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:white;font-size:18px;cursor:pointer}
+.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:800;cursor:pointer;color:white;background:var(--red);transition:.15s}.btn:hover{background:#ed4b45;transform:translateY(-1px)}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.secondary:hover{background:#24344a}.btn.small{padding:7px 10px;font-size:12px}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.unit{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}.unit strong{display:block;font-size:14px}.unit span{font-size:11px;color:var(--muted)}.unitstate{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;font-weight:800;text-transform:uppercase}.unitstate:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}.unit.busy .unitstate{color:#f2c46e}.unit.busy .unitstate:before{background:var(--amber)}
+.unit.out-service{border-color:#b94b4b;background:#291b20}
+.unit.out-service .unitstate{color:#ff9b9b}
+.unit.out-service .unitstate:before{background:#ff5555}
+.unit-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.unit-actions .btn{flex:1;min-width:105px}
+.unit .service-note{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.35}
+.btn.danger-soft{background:#51262b;border:1px solid #a34a52;color:#ffd9dc}
+.btn.success-soft{background:#153d32;border:1px solid #2e8a6c;color:#b9f5dc}
+
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.contentgrid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}
+.incidents{display:grid;gap:10px}.incident{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;background:var(--panel2);padding:14px}.incident.high{border-left-color:var(--red)}.incident.low{border-left-color:var(--blue)}
+.inc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.inc-head h3{margin:0;font-size:16px}.tag{font-size:10px;font-weight:900;letter-spacing:.8px;padding:4px 7px;border-radius:5px;background:#49361e;color:#f3c36d;text-transform:uppercase}.tag.high{background:#4a2225;color:#ff9a96}.tag.low{background:#1c3851;color:#9acbfa}
+.meta{color:var(--muted);font-size:12px;margin:5px 0 10px}.details{font-size:13px;color:#d6e0eb}.assigned{font-size:12px;color:#a9e9ce;margin-top:9px}.inc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+.history{display:grid;gap:8px}.historyitem{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:12px}.historyitem span{color:var(--muted)}
+.note{color:var(--muted);font-size:11px;margin-top:12px}
+.settingsgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settingbox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px}.settingbox strong{display:block;margin-bottom:5px}.countdown{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.toggleline{display:flex;align-items:center;gap:9px;margin:9px 0}.toggleline input{accent-color:var(--red);width:17px;height:17px}.tonebuttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.responder-panel input{width:100%;margin-top:7px;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font:inherit}
+.identity-state{margin-top:8px;font-size:12px;color:var(--muted)}
+.btn.enroute{background:#173c5b;border:1px solid #3c86bd;color:#d7efff}
+.responders{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5}.responder-row{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;margin-top:5px;border:1px solid var(--line);border-radius:7px;background:#101a27}.responder-row strong{color:var(--text)}.responder-time{color:var(--muted);white-space:nowrap}.status-timeline{font-size:11px;color:var(--muted);margin-top:9px;padding:8px 10px;border-left:2px solid #3c86bd;background:#101a27;border-radius:0 7px 7px 0}.status-timeline div+div{margin-top:4px}
+
+.timeclock-panel{display:flex;flex-direction:column;gap:10px}
+.clock-status{font-size:13px;font-weight:700;color:var(--muted);padding:9px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
+.clock-status.clocked-in{color:#a9f0cf;border-color:#2d765a;background:#143328}
+.clock-actions{display:flex;gap:8px;flex-wrap:wrap}
+.clock-actions .btn{flex:1}
+.clock-summary{font-size:12px;line-height:1.5;color:var(--text)}
+.clock-log-wrap{border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.clock-log-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:8px}
+.clock-log{display:grid;gap:6px;max-height:150px;overflow:auto}
+.clock-entry{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);font-size:11px}
+.clock-entry small{display:block;color:var(--muted);margin-top:3px}
+.clock-note{font-size:10px;line-height:1.4}
+.incident-workflow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}.incident-workflow select{background:#101a27;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;max-width:100%}.reportbox{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.reportbox label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}.reportbox textarea{width:100%;min-height:88px;resize:vertical;background:#0d1621;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.45 inherit}.reportstate{font-size:11px;color:#a9e9ce;margin-left:8px}.statuspill{display:inline-block;margin-top:8px;border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:#c7d6e5;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}.historyitem{align-items:flex-start}
+@media(max-width:540px){.settingsgrid{grid-template-columns:1fr}}
+footer{text-align:center;color:#718397;font-size:11px;padding:0 20px 24px}
+@media(max-width:850px){.topgrid{grid-template-columns:1fr 1fr}.contentgrid{grid-template-columns:1fr}.units{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){main{padding:13px}.topgrid{grid-template-columns:1fr}header{padding:14px}.big{font-size:29px}}
+
+.map-panel{overflow:hidden}
+.map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.map-wrap{position:relative;width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#272b28}
+.map-wrap img{display:block;width:100%;height:auto;opacity:1}
+.map-pin{position:absolute;transform:translate(-50%,-50%);border:1px solid #fff;border-radius:50%;width:7px;height:7px;background:#ff3b30;box-shadow:0 0 0 1px #18212b,0 0 5px 2px #000b;cursor:pointer;padding:0;z-index:2}
+.map-pin:hover,.map-pin.selected{width:10px;height:10px;background:#ffe45c;z-index:6;box-shadow:0 0 0 2px #111,0 0 0 4px #ffe45c99,0 0 7px 3px #000}
+.map-pin.station{background:#00e59a;border-color:#fff;box-shadow:0 0 0 1px #10231c,0 0 6px 2px #000b}
+.map-pin.business{background:#35a7ff}
+.map-pin.residence{background:#ffcf40}
+.map-pin.rural{background:#b8ef68}
+.map-pin.roadway{background:#f08aff}
+
+
+
+
+.map-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:9px}
+.map-legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:6px}
+.map-legend .station-key:before{background:#00e59a}
+.map-legend .residence-key:before{background:#ffcf40}
+.map-legend .business-key:before{background:#35a7ff}
+.map-legend .rural-key:before{background:#b8ef68}
+.map-legend .road-key:before{background:#f08aff}
+.map-selected{font-size:12px;color:#a9e9ce;margin-top:8px}
+.location-select{background:#101a27;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%}
+@media(max-width:600px){.map-pin{width:6px;height:6px}.map-pin.selected{width:10px;height:10px}}
+
+
+.address-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.address-row{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px}
+.address-row strong{font-size:12px;font-weight:650;flex:1}
+.address-type{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;min-width:70px}
+.address-row .btn{flex-shrink:0}
+@media(max-width:700px){.address-directory{grid-template-columns:1fr}.address-type{min-width:62px}}
+
+
+/* Station 51 interface polish */
+:root{--bg:#080d15;--panel:#111b29;--panel2:#1a293b;--line:#2c4058;--red:#e0473f;--green:#36c58a;--blue:#6bb7f3}
+body{background:radial-gradient(ellipse at 50% -20%,#1d2c40 0%,#080d15 58%);background-attachment:fixed}
+header{background:linear-gradient(110deg,#121e2c,#0d1521);box-shadow:0 8px 30px #0005;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.panel{box-shadow:0 8px 24px #0002;transition:border-color .18s,transform .18s}.panel:hover{border-color:#3a526e}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #78bfff;outline-offset:2px}
+.login-screen{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 20%,#263c55,#080d15 65%);display:grid;place-items:center;padding:20px}
+.login-card{width:min(440px,100%);background:#121e2c;border:1px solid #354b64;border-radius:20px;padding:28px;box-shadow:0 24px 80px #0009}
+.login-mark{width:62px;height:62px;border-radius:16px;background:linear-gradient(145deg,#f05a50,#9e211e);display:grid;place-items:center;font-size:28px;font-weight:900;margin-bottom:18px}
+.login-card h2{margin:0 0 6px;font-size:22px}.login-card p{color:#a9bacb;margin:0 0 20px;font-size:13px}.login-card label{display:block;font-size:12px;color:#c5d2df;margin:0 0 7px}.login-card input{width:100%;padding:13px;border-radius:10px;border:1px solid #40546b;background:#0a1320;color:#fff;font-size:16px;margin-bottom:12px}.login-error{color:#ffaaa5;min-height:20px;font-size:12px;margin:6px 0 10px}
+.radio-grid{display:grid;grid-template-columns:minmax(180px,.8fr) 1.5fr;gap:14px}.radio-console{background:#09131f;border:1px solid #2b4057;border-radius:12px;padding:14px}.radio-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.radio-led{display:inline-flex;align-items:center;gap:7px;color:#9be2bf;font-size:11px;font-weight:800;letter-spacing:.7px}.radio-led:before{content:'';width:7px;height:7px;border-radius:50%;background:#35c58a;box-shadow:0 0 10px #35c58a}.radio-log{height:190px;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:5px 2px}.radio-msg{padding:8px 10px;border-radius:8px;background:#142337;border-left:3px solid #6bb7f3;font-size:12px}.radio-msg.dispatch{border-left-color:#e0473f}.radio-msg .radio-meta{color:#9aafc4;font-size:10px;margin-bottom:3px}.radio-compose{display:grid;grid-template-columns:150px 1fr auto;gap:8px;margin-top:10px}.radio-compose input,.radio-compose select{min-width:0;background:#111e2d;color:#eef5fb;border:1px solid #344a62;border-radius:8px;padding:10px}.radio-hint{color:#8fa4b9;font-size:10px;margin-top:8px}
+@media(max-width:700px){.radio-grid{grid-template-columns:1fr}.radio-compose{grid-template-columns:1fr}.login-card{padding:22px}}
+
+/* Multi-page dispatch workspace */
+.main-nav{position:sticky;top:85px;z-index:15;display:flex;gap:8px;flex-wrap:wrap;padding:12px max(18px,calc((100vw - 1280px)/2));background:#0d1724eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav-tab{border:1px solid #344a62;background:#172538;color:#c9d7e6;border-radius:9px;padding:10px 16px;font-weight:800;cursor:pointer}
+.nav-tab.active{background:#a92d2b;border-color:#e35a53;color:#fff;box-shadow:0 4px 16px #a92d2b44}
+main{display:block;max-width:1380px;padding:22px;min-height:calc(100vh - 180px)}
+.page-view{display:none;animation:pageIn .16s ease-out}.page-view.active{display:grid;gap:18px}
+@keyframes pageIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+.topgrid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 2px 0}
+.page-heading h2{margin:0;color:#eaf2fb;font-size:18px;letter-spacing:.2px}
+.login-card .password-row{display:none}.login-card.admin-login .password-row{display:block}
+.login-card .login-role-note{font-size:11px;color:#90a8bf;margin:-3px 0 12px}
+@media(max-width:850px){.main-nav{top:80px}.topgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main{padding:14px}.main-nav{top:76px;padding:9px;gap:6px}.nav-tab{flex:1;padding:9px 7px;font-size:12px}.topgrid{grid-template-columns:1fr}}
+
+.location-picker-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-height:290px;overflow:auto;padding:2px}
+.location-choice{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#101b29;color:var(--text);cursor:pointer;min-height:68px}
+.location-choice:hover,.location-choice.selected{border-color:#e6aa45;background:#2b2a20;box-shadow:0 0 0 1px #e6aa4540}
+.location-choice strong{font-size:12px}.location-choice small{font-size:10px;color:var(--muted)}
+.location-choice .pick-type{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:#a8c9e8}
+.location-picker-panel input:focus{outline:2px solid #78bfff;outline-offset:2px}
+@media(max-width:600px){.location-picker-list{grid-template-columns:1fr 1fr}.location-choice{min-height:78px}}
+
+.personnel-admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.personnel-admin-grid>label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:11px}
+.personnel-admin-grid input:not([type=checkbox]),.personnel-admin-grid select{width:100%;min-width:0;background:#101b29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+.qualifications{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:11px}.qualifications>span{width:100%}.qualifications label{display:flex;align-items:center;gap:5px;color:var(--text)}
+.personnel-roster-wrap{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:12px}.personnel-roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}.roster-item{background:#101b29;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:11px}.roster-item small{display:block;color:var(--muted);margin-top:3px;line-height:1.4}
+.chief-only{display:none}
+@media(max-width:700px){.personnel-admin-grid,.personnel-roster{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.personnel-admin-grid,.personnel-roster{grid-template-columns:1fr}}
+
+
+
+/* Dedicated personnel workspace */
+.nav-tab[data-page="personnel"]{border-color:#3b617e;background:#14283d;color:#d9ecff}.nav-tab[data-page="personnel"].active{background:#244766;border-color:#6b9bc4;color:#fff}
+.personnel-page-title{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.personnel-page-title h2{font-size:22px;margin:3px 0 5px;color:#f1f6fc}
+.personnel-page-title p{margin:0;color:var(--muted);font-size:12px}
+.eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#83b8e8}
+.personnel-count{border:1px solid #35516c;background:#14263a;color:#cde2f7;border-radius:20px;padding:8px 12px;font-size:11px;font-weight:800}
+#personnelAdminPanel{padding:22px}
+#personnelAdminPanel .sub{line-height:1.55}
+.personnel-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px;background:#0d1927;border:1px solid var(--line);border-radius:12px}
+.personnel-admin-grid>label{font-size:11px;font-weight:750;color:#b8c9da}
+.personnel-admin-grid input:not([type=checkbox]),.personnel-admin-grid select{min-height:42px;background:#101d2c;border-color:#344b63;border-radius:9px}
+.qualifications{grid-column:1/-1;background:#101d2c;border:1px solid #2b4057;border-radius:10px;padding:12px;gap:11px 16px}
+.qualifications>span{font-size:11px;font-weight:800;color:#d9e7f4;margin-bottom:2px}
+.qualifications label{font-size:11px}
+.roster-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.roster-head small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+#rosterSearch{background:#101b29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:190px}
+.personnel-roster{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));max-height:430px;overflow:auto;padding:2px}
+.roster-item{padding:12px;border-radius:10px;background:linear-gradient(145deg,#142438,#101b29);border-color:#2a4057}
+.roster-item strong{font-size:11px;color:#e8f2fc}
+.roster-item small{font-size:10px;line-height:1.6}
+.roster-item .roster-rank{color:#8fc5f1;font-weight:800}
+@media(max-width:700px){.personnel-admin-grid{grid-template-columns:1fr}.qualifications{grid-column:auto}.personnel-roster{grid-template-columns:1fr}}
+
+
+.call-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.call-detail{background:#0e1926;border:1px solid #2b4057;border-radius:8px;padding:9px 10px;min-width:0}
+.call-detail label{display:block;color:#86a2bc;font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
+.call-detail strong{font-size:12px;font-weight:650;line-height:1.45;display:block;overflow-wrap:anywhere}
+.call-briefing{margin-top:10px;padding:11px;border:1px solid #3a526e;border-radius:9px;background:linear-gradient(120deg,#17283a,#101b29)}
+.call-briefing h4{margin:0 0 6px;font-size:11px;color:#a9c9e8;letter-spacing:.8px;text-transform:uppercase}
+.call-briefing p{margin:0;font-size:12px;line-height:1.55;color:#e0eaf4}
+@media(max-width:600px){.call-detail-grid{grid-template-columns:1fr}}
+
+
+#personnelAdminPanel,.nav-tab[data-page="personnel"]{display:none!important}
+
+.auth-gate{position:fixed;inset:0;z-index:5000;background:#080d15;display:grid;place-items:center;padding:18px}
+.auth-card{width:min(460px,100%);background:#121e2c;border:1px solid #354b64;border-radius:18px;padding:26px;box-shadow:0 24px 80px #0009}
+.auth-card h2{margin:0 0 8px}.auth-card p{color:#a9bacb;font-size:13px;line-height:1.5}
+.auth-card label{display:block;color:#c5d2df;font-size:12px;margin:12px 0 6px}
+.auth-card input{width:100%;padding:12px;border-radius:9px;border:1px solid #40546b;background:#0a1320;color:white;font-size:15px}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.auth-actions button{flex:1}
+.auth-msg{min-height:20px;color:#ffb6a8;font-size:12px;margin-top:10px}
+.auth-hidden{display:none!important}
+
+</style>
+</head>
+<body>
+
+<section id="authGate" class="auth-gate">
+ <div class="auth-card">
+  <div class="crest" style="margin-bottom:14px">51</div>
+  <h2>Station 51 CAD Access</h2>
+  <p>Create a member account or sign in. Accounts use your name, email and a private password. This is a roleplay dispatch simulation only.</p>
+  <div id="authSignupFields">
+   <label for="authName">Full name</label><input id="authName" autocomplete="name" placeholder="Your name">
+  </div>
+  <label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
+  <label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+  <div class="auth-actions">
+   <button class="btn" id="authSignIn" type="button">Sign in</button>
+   <button class="btn secondary" id="authSignUp" type="button">Create account</button>
+  </div>
+  <div class="auth-msg" id="authMessage" aria-live="polite"></div>
+  <p style="margin-top:14px">New registrations may require email confirmation, depending on the Supabase project settings. An administrator must approve member access.</p>
+ </div>
+</section>
+
+<header>
+ <div class="brand"><div class="crest">51</div><div><h1>Plymouth Township Fire Company</h1><p>Emergency Communications · Dispatch CAD</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span id="signedInLabel" class="sub"></span><button id="authSignOut" class="btn secondary small" type="button" style="display:none">Sign out</button><div class="status"><span class="dot"></span> CLOUD CONNECTION STARTING</div></div>
+</header>
+<nav class="main-nav" id="mainNav" aria-label="CAD pages">
+ <button class="nav-tab active" data-page="dashboard">Dashboard</button>
+ <button class="nav-tab" data-page="map">Map & Locations</button>
+ <button class="nav-tab" data-page="radio">Radio & Settings</button>
+ <button class="nav-tab" data-page="incidents">Calls & History</button>
+</nav>
+<main id="cadMain">
+ <section class="topgrid">
+  <div class="panel">
+   <h2>Personnel online</h2>
+   <div class="controlrow"><div class="big" id="playerCount">3</div><div class="stepper"><button id="minus" aria-label="Decrease players">−</button><button id="plus" aria-label="Increase players">+</button></div></div>
+   <input id="players" type="range" min="0" max="12" value="3">
+   <div class="sub">Set the number of people currently available to respond.</div>
+  </div>
+  <div class="panel responder-panel">
+   <h2>Volunteer response</h2>
+   <div class="big">OPEN</div>
+   <div class="sub">No account, login, personnel ID, or radio call sign is required. Volunteers can acknowledge an active call using the response buttons on the incident.</div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Apparatus status &amp; availability</h2>
+  <div class="units" id="unitGrid"></div>
+  <div class="note">Use the controls on each vehicle to place it In Service or Out of Service. Assigned vehicles cannot be taken out of service until the incident is cleared. Out-of-service vehicles are excluded from dispatch and additional-unit requests. Personnel count still limits how many vehicles can be staffed.</div>
+ </section>
+
+<section class="panel location-picker-panel">
+ <div class="controlrow" style="margin-bottom:10px"><div><h2 style="margin:0 0 4px">Choose a call location</h2><div class="sub">Find an address or place from the list below. This picker is separate from the map pins.</div></div><span class="statuspill">Call location selector</span></div>
+ <input id="locationSearch" type="search" placeholder="Search street, address, business or rural area…" aria-label="Search call locations" style="width:100%;padding:13px;border-radius:9px;border:1px solid var(--line);background:#0d1621;color:var(--text);font:inherit;margin:4px 0 12px">
+ <div class="location-picker-list" id="locationPickerList"></div>
+ <div class="map-selected" id="pickerSelected">No location selected — random suitable location will be used.</div>
+</section>
+<section class="panel map-panel">
+ <div class="map-toolbar">
+  <div><h2 style="margin:0 0 4px">Station 51 response area</h2><div class="sub">Select a mapped location to direct the next generated call.</div></div>
+  <div class="actions"><select class="location-select" id="mapLocation"><option value="">Random mapped location</option></select><button class="btn secondary small" id="clearMapSelection">Clear selection</button></div>
+ </div>
+ <div class="map-wrap" id="responseMap">
+  <img src="data:image/webp;base64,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" alt="Station 51 response-area map showing roads, residences, businesses and landmarks">
+ </div>
+ <div class="map-selected" id="mapSelected">Next call location: Random mapped location</div>
+ <div class="map-legend"><span>Other mapped locations</span><span class="station-key">Station 51</span><span class="residence-key">Homes</span><span class="business-key">Businesses / public buildings</span><span class="rural-key">Farmland / rural</span><span class="road-key">Roads</span></div>
+ <div class="note">Map pins are approximate placements based on the supplied map image. This is a roleplay dispatch map, not a navigation or emergency-response system.</div>
+</section>
+
+
+<section class="panel">
+ <div class="controlrow" style="margin-bottom:12px"><div><h2 style="margin:0 0 4px">Street & address directory</h2><div class="sub">Individual numbered properties and named locations from the Station 51 map.</div></div><span class="statuspill">Mapped locations</span></div>
+ <div id="addressDirectory" class="address-directory"></div>
+ <div class="note">The compact Main St / Station 6 building block includes individual pins for the numbered properties 801–813. Each property is attached to the street shown beside its building. Rural pins remain on the visible farmland and rural-property labels; no unmarked fields are assigned invented civic addresses.</div>
+</section>
+
+ <section class="panel" id="radioPanel">
+  <div class="controlrow" style="margin-bottom:12px"><div><h2 style="margin:0 0 4px">Station radio communications</h2><div class="sub">Local simulated radio console · logged-in ID is used as the transmitting unit.</div></div><span class="radio-led">RADIO READY</span></div>
+  <div class="radio-grid"><div class="radio-console"><div class="radio-top"><strong>Channel monitor</strong><span class="sub" id="radioChannelLabel">Dispatch 1</span></div><div class="sub">Select a channel and transmit a short message to the local activity log.</div><div class="radio-hint">Suggested format: “Engine 51 en route” or “51 command, on scene.”</div></div>
+   <div class="radio-console"><div class="radio-top"><strong>Radio traffic</strong><span class="sub" id="radioMessageCount">0 transmissions</span></div><div class="radio-log" id="radioLog" aria-live="polite"><div class="sub">No radio traffic yet.</div></div>
+    <div class="radio-compose"><select id="radioChannel" aria-label="Radio channel"><option>Dispatch 1</option><option>Tac 2</option><option>Command 3</option><option>EMS 4</option></select><input id="radioMessage" maxlength="240" placeholder="Type or dictate radio transmission…" aria-label="Radio message"><button class="btn small" id="radioSend" type="button">Transmit</button></div><div class="actions" style="margin-top:9px"><button class="btn secondary small" id="radioMic" type="button">🎙 Talk to radio</button><button class="btn secondary small" id="radioStopVoice" type="button">Stop listening</button><button class="btn secondary small" id="radioSpeakLatest" type="button">🔊 Play latest transmission</button><span class="sub" id="voiceStatus">Voice uses your browser microphone and speech support.</span></div>
+   </div></div>
+  <div class="radio-hint">Voice input uses browser speech recognition; playback uses speech synthesis. Radio traffic remains a local simulation in this browser and is not a live shared radio network.</div>
+ </section>
+ <section class="panel">
+  <h2>Automatic dispatch & alert tones</h2>
+  <div class="settingsgrid">
+   <div class="settingbox">
+    <strong>Phone & computer notifications</strong>
+    <div class="sub">Allow this browser to show a Station 51 alert when a simulated call is dispatched while this page is open.</div>
+    <div class="tonebuttons"><button class="btn secondary small" id="enableNotifications" type="button">Enable notifications</button><button class="btn secondary small" id="testNotification" type="button">Test notification</button></div>
+    <div class="note" id="notificationStatus">Notifications are not enabled in this browser.</div>
+   </div>
+   <div class="settingbox">
+    <strong>Automatic call generation</strong>
+    <label class="toggleline"><input type="checkbox" id="autoEnabled" checked> Enable automatic calls</label>
+    <div class="sub" id="autoStatus">Automatic calls are enabled. Dispatch timing is unpredictable.</div>
+    <div class="actions" style="margin-top:12px"><button class="btn secondary small" id="autoToggle">Pause auto calls</button><button class="btn secondary small" id="resetTimer">Reset timer</button></div>
+   </div>
+   <div class="settingbox" style="grid-column:1/-1">
+    <strong>Discord automatic dispatch</strong>
+    <div class="sub">Paste a Discord channel webhook URL once. New calls will be posted automatically, and calls with no firefighter response after 1 hour will be moved out of Active Incidents with a county-handled update.</div>
+    <input id="discordWebhook" type="password" autocomplete="off" placeholder="https://discord.com/api/webhooks/…" style="width:100%;margin-top:9px;background:#101b29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit">
+    <div class="actions" style="margin-top:9px"><button class="btn secondary small" id="saveDiscordWebhook" type="button">Save webhook</button><button class="btn secondary small" id="testDiscordWebhook" type="button">Send test message</button><span class="sub" id="discordStatus">Discord is not connected yet.</span></div>
+    <div class="note">Create the webhook in Discord: Channel Settings → Integrations → Webhooks → New Webhook → Copy Webhook URL. Keep the URL private. It is stored only in this browser.</div>
+   </div>
+   <div class="settingbox">
+    <strong>Dispatch alert tones</strong>
+    <div class="sub">Different synthesized alert patterns for fire and medical calls.</div>
+    <label class="toggleline"><input type="checkbox" id="tonesEnabled" checked> Play tones on dispatch</label>
+    <div class="tonebuttons"><button class="btn secondary small" id="enableAudio">Enable audio</button><button class="btn secondary small" id="testFire">Test fire tone</button><button class="btn secondary small" id="testMedic">Test medic tone</button></div>
+    <div class="note" id="audioStatus">Click Enable audio once to allow your browser to play tones.</div>
+   </div>
+  </div>
+  <div class="note">Automatic calls arrive at unpredictable random intervals. No countdown or next-call time is displayed. Keep this browser tab open. Calls still follow your player count, location type, and available-unit limits.</div>
+ </section>
+ <section class="contentgrid">
+  <div class="panel">
+   <div class="controlrow" style="margin-bottom:14px"><h2 style="margin:0">Active incidents</h2><button class="btn" id="generate">＋ Generate call</button></div>
+   <div class="incidents" id="incidentList"><div class="empty">No active incidents. Generate a call when your crew is ready.</div></div>
+  </div>
+  <div class="panel">
+   <div class="controlrow" style="margin-bottom:14px"><h2 style="margin:0">Call history</h2><button class="btn secondary small" id="clearHistory">Clear history</button></div>
+   <div class="history" id="historyList"><div class="sub">Completed calls will appear here.</div></div>
+   <div class="note">Incidents are shared through the Station 51 Supabase database and update live across connected devices. Browser sound and desktop notifications still require this page to be open. This is a roleplay simulation only.</div>
+  </div>
+ </section>
+ <div class="actions"><button class="btn secondary" id="reset">Reset demo</button><span class="sub">Tip: keep this page open beside your Roblox game.</span></div>
+</main>
+<footer>Plymouth Township Fire Company · Station 51 Roleplay CAD · Shared cloud prototype</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const apparatus=[
+ {name:"Engine 51",kind:"Engine",inService:true},
+ {name:"Truck 51",kind:"Truck / Ladder",inService:true},
+ {name:"Squad 51",kind:"Squad",inService:true},
+ {name:"Medic 51",kind:"EMS",inService:true}
+];
+const calls=[
+ {type:"Residential Structure Fire",locationTypes:["Residence","Rural residence / farmhouse","Rural residence"],priority:"High",level:"high",desc:"Caller reports smoke or fire at a residence. Occupancy and conditions are unconfirmed.",units:["Engine 51","Truck 51","Squad 51","Medic 51"],min:1},
+ {type:"Residential Fire Alarm",locationTypes:["Residence","Rural residence / farmhouse","Rural residence"],priority:"Medium",level:"medium",desc:"A residential alarm is sounding. No fire has been confirmed.",units:["Engine 51","Truck 51"],min:1},
+ {type:"Commercial Fire Alarm",locationTypes:["Business"],priority:"Low",level:"low",desc:"An alarm has activated at a local business. Staff are checking the premises.",units:["Engine 51"],min:1},
+ {type:"Smoke Investigation",locationTypes:["Residence","Rural residence / farmhouse","Rural residence","Business"],priority:"Medium",level:"medium",desc:"A caller reports smoke or an unusual burning smell near a mapped property.",units:["Engine 51","Truck 51"],min:1},
+ {type:"Vehicle Fire",locationTypes:["Roadway","Business"],priority:"Medium",level:"medium",desc:"A vehicle is reported smoking or burning near a business or roadway.",units:["Engine 51","Squad 51"],min:2},
+ {type:"Motor Vehicle Collision",locationTypes:["Roadway"],priority:"Medium",level:"medium",desc:"A traffic collision is reported on a mapped road. Injuries are unknown.",units:["Engine 51","Medic 51","Squad 51"],min:2},
+ {type:"Brush / Field Fire",locationTypes:["Farmland / rural property","Open land"],priority:"Medium",level:"medium",desc:"A small outdoor fire is reported near farmland or an open area. Spread conditions are unknown.",units:["Engine 51","Squad 51"],min:1},
+ {type:"Medical Assist",locationTypes:["Residence","Rural residence / farmhouse","Rural residence","Business","Public Safety","Recreation","Trailer / landmark"],priority:"Low",level:"low",desc:"Fire department assistance is requested for a medical call at the listed location.",units:["Medic 51"],min:1},
+ {type:"Gas Odour Investigation",locationTypes:["Residence","Rural residence / farmhouse","Rural residence","Business"],priority:"Medium",level:"medium",desc:"An unusual gas odour is reported at a business or residence. Source is unknown.",units:["Engine 51","Squad 51"],min:1},
+ {type:"CO Alarm",locationTypes:["Residence","Rural residence / farmhouse","Rural residence","Business"],priority:"Medium",level:"medium",desc:"A carbon monoxide alarm is sounding at the listed residence or business.",units:["Engine 51","Medic 51"],min:2},
+ {type:"Outdoor Fire / Dumpster",locationTypes:["Business","Farmland / rural property","Open land"],priority:"Low",level:"low",desc:"A small fire is reported in an outdoor container or near a commercial property.",units:["Engine 51"],min:1},
+ {type:"Public Assist",locationTypes:["Residence","Rural residence / farmhouse","Rural residence","Business","Public Safety","Recreation","Trailer / landmark"],priority:"Low",level:"low",desc:"A caller requests assistance at a public or community location.",units:["Squad 51"],min:1}
+];
+
+const locations=[
+ {name:"901 Residential Pine St",address:"901 Residential Pine St",street:"Residential Pine St",type:"Residence",x:55.4,y:38.4},
+ {name:"902 Residential Pine St",address:"902 Residential Pine St",street:"Residential Pine St",type:"Residence",x:58.5,y:37.7},
+ {name:"903 Residential Pine St",address:"903 Residential Pine St",street:"Residential Pine St",type:"Residence",x:55.4,y:44.8},
+ {name:"904 Residential Pine St",address:"904 Residential Pine St",street:"Residential Pine St",type:"Residence",x:58.5,y:44.8},
+ {name:"905 Residential Pine St",address:"905 Residential Pine St",street:"Residential Pine St",type:"Residence",x:55.4,y:52.2},
+ {name:"906 Residential Pine St",address:"906 Residential Pine St",street:"Residential Pine St",type:"Residence",x:58.5,y:52.2},
+ {name:"907 Residential Pine St",address:"907 Residential Pine St",street:"Residential Pine St",type:"Residence",x:55.4,y:59.6},
+ {name:"908 Residential Pine St",address:"908 Residential Pine St",street:"Residential Pine St",type:"Residence",x:58.5,y:59.6},
+ {name:"1001 Residential Redbud Rd",address:"1001 Residential Redbud Rd",street:"Residential Redbud Rd",type:"Residence",x:61.8,y:38.2},
+ {name:"1002 Residential Redbud Rd",address:"1002 Residential Redbud Rd",street:"Residential Redbud Rd",type:"Residence",x:65.0,y:37.7},
+ {name:"1003 Residential Redbud Rd",address:"1003 Residential Redbud Rd",street:"Residential Redbud Rd",type:"Residence",x:61.8,y:44.8},
+ {name:"1004 Residential Redbud Rd",address:"1004 Residential Redbud Rd",street:"Residential Redbud Rd",type:"Residence",x:65.0,y:44.8},
+ {name:"1005 Residential Redbud Rd",address:"1005 Residential Redbud Rd",street:"Residential Redbud Rd",type:"Residence",x:61.8,y:52.2},
+ {name:"1006 Residential Redbud Rd",address:"1006 Residential Redbud Rd",street:"Residential Redbud Rd",type:"Residence",x:65.0,y:52.2},
+ {name:"1007 Residential Redbud Rd",address:"1007 Residential Redbud Rd",street:"Residential Redbud Rd",type:"Residence",x:61.8,y:59.6},
+ {name:"1008 Residential Redbud Rd",address:"1008 Residential Redbud Rd",street:"Residential Redbud Rd",type:"Residence",x:65.0,y:59.6},
+ {name:"1402 Residential S. Bluebonnet",address:"1402 Residential S. Bluebonnet",street:"Residential S. Bluebonnet",type:"Residence",x:70.5,y:54.2},
+ {name:"1404 Residential S. Bluebonnet",address:"1404 Residential S. Bluebonnet",street:"Residential S. Bluebonnet",type:"Residence",x:74.1,y:54.2},
+ {name:"1406 Residential S. Bluebonnet",address:"1406 Residential S. Bluebonnet",street:"Residential S. Bluebonnet",type:"Residence",x:77.7,y:54.2},
+ {name:"1408 Residential S. Bluebonnet",address:"1408 Residential S. Bluebonnet",street:"Residential S. Bluebonnet",type:"Residence",x:81.2,y:54.2},
+ {name:"1401 Residential S. Bluebonnet",address:"1401 Residential S. Bluebonnet",street:"Residential S. Bluebonnet",type:"Residence",x:70.5,y:60.3},
+ {name:"1403 Residential S. Bluebonnet",address:"1403 Residential S. Bluebonnet",street:"Residential S. Bluebonnet",type:"Residence",x:74.1,y:60.3},
+ {name:"1405 Residential S. Bluebonnet",address:"1405 Residential S. Bluebonnet",street:"Residential S. Bluebonnet",type:"Residence",x:77.7,y:60.3},
+ {name:"1407 Residential S. Bluebonnet",address:"1407 Residential S. Bluebonnet",street:"Residential S. Bluebonnet",type:"Residence",x:81.2,y:60.3},
+ {name:"801 Station 6",address:"801 Station 6",street:"Station 6",type:"Residence",x:66.15,y:23.09},
+ {name:"803 Station 6",address:"803 Station 6",street:"Station 6",type:"Residence",x:66.15,y:26.08},
+ {name:"805 Station 6",address:"805 Station 6",street:"Station 6",type:"Residence",x:66.15,y:28.90},
+ {name:"807 Station 6",address:"807 Station 6",street:"Station 6",type:"Residence",x:66.15,y:31.73},
+ {name:"809 Station 6",address:"809 Station 6",street:"Station 6",type:"Residence",x:66.39,y:36.54},
+ {name:"810 Station 6",address:"810 Station 6",street:"Station 6",type:"Residence",x:66.39,y:40.03},
+ {name:"811 Station 6",address:"811 Station 6",street:"Station 6",type:"Residence",x:66.39,y:43.19},
+ {name:"802 Main St",address:"802 Main St",street:"Main St",type:"Residence",x:68.85,y:23.26},
+ {name:"804 Main St",address:"804 Main St",street:"Main St",type:"Residence",x:68.85,y:26.08},
+ {name:"806 Main St",address:"806 Main St",street:"Main St",type:"Residence",x:68.85,y:28.90},
+ {name:"808 Main St",address:"808 Main St",street:"Main St",type:"Residence",x:68.85,y:31.73},
+ {name:"812 Main St",address:"812 Main St",street:"Main St",type:"Residence",x:68.68,y:53.49},
+ {name:"813 Main St",address:"813 Main St",street:"Main St",type:"Residence",x:68.68,y:56.81},
+ {name:"Farmhouse – Alamo Dr",address:"Farmhouse, Alamo Dr (northwest rural property)",street:"Alamo Dr",type:"Rural residence / farmhouse",x:22.8,y:25.1},
+ {name:"Farm House",address:"Farm House, Alamo Dr (north side)",street:"Alamo Dr",type:"Landmark",x:38.8,y:29.8},
+ {name:"Construction House",address:"Construction House, Alamo Dr",street:"Alamo Dr",type:"Landmark",x:50.7,y:32.2},
+ {name:"Buck's Gas",address:"Buck\'s Gas, Alamo Dr",street:"Alamo Dr",type:"Business",x:62.31,y:31.56},
+ {name:"Baseball Diamond",address:"Baseball Diamond, Alamo Dr / north field",street:"Alamo Dr",type:"Recreation",x:58.0,y:26.0},
+ {name:"Dollar General",address:"Dollar General, Main St",street:"Main St",type:"Business",x:61.73,y:8.97},
+ {name:"Auto Shop",address:"Auto Shop, N. Bluebonnet St",street:"N. Bluebonnet St",type:"Business",x:70.81,y:18.44},
+ {name:"Church",address:"Church, N. Bluebonnet St",street:"N. Bluebonnet St",type:"Landmark",x:76.04,y:16.78},
+ {name:"Tractor Supply Co",address:"Tractor Supply Co, Station 6 / Main St corridor",street:"Station 6 / Main St corridor",type:"Business",x:70.97,y:44.85},
+ {name:"Sunny Holex Trailer",address:"Sunny Holex Trailer, south of Residential Redbud Rd",street:"Residential Redbud Rd area",type:"Trailer / landmark",x:65.8,y:68.0},
+ {name:"Motel",address:"Motel, Hwy-207",street:"Hwy-207",type:"Business",x:24.8,y:76.2},
+ {name:"Sheriff's Office",address:"Sheriff\'s Office, Creek Rd",street:"Creek Rd",type:"Public Safety",x:87.5,y:72.5},
+ {name:"Farmlands",address:"Farmlands, Creek Rd (east side) / Hwy-207 (south boundary)",street:"Creek Rd / Hwy-207",type:"Open land",x:84.6,y:84.5},
+ {name:"1306 Residential",address:"1306 Residential, Hwy-207 (south rural property)",street:"Hwy-207",type:"Rural residence",x:45.2,y:87.7},
+ {name:"North Farmland",address:"North Farmland, north of Main St",street:"Main St (north side)",type:"Farmland / rural property",x:35.6,y:3.2},
+ {name:"East Farmland – N. Bluebonnet St",address:"East Farmland, east of N. Bluebonnet St",street:"N. Bluebonnet St / east farmland",type:"Farmland / rural property",x:88.3,y:30.0},
+ {name:"South Farmlands – Creek Rd",address:"South Farmlands, east of Creek Rd / south boundary",street:"Creek Rd / Hwy-207",type:"Farmland / rural property",x:84.2,y:84.2},
+ {name:"Station 51",address:"Station 51, Alamo Dr / Hwy-207",street:"Alamo Dr / Hwy-207",type:"Fire station",x:27.6,y:40.7,station:true},
+ {name:"Main St",address:"Main St, north corridor",street:"Main St",type:"Roadway",x:43.0,y:15.0},
+ {name:"Alamo Dr",address:"Alamo Dr, east-west corridor",street:"Alamo Dr",type:"Roadway",x:43.0,y:34.0},
+ {name:"N. Bluebonnet St",address:"N. Bluebonnet St, north/east corridor",street:"N. Bluebonnet St",type:"Roadway",x:83.0,y:32.0},
+ {name:"Hwy-207",address:"Hwy-207, west and south perimeter",street:"Hwy-207",type:"Roadway",x:50.0,y:94.0},
+ {name:"Creek Rd",address:"Creek Rd, east perimeter",street:"Creek Rd",type:"Roadway",x:91.0,y:68.0}
+];
+let selectedLocation=null;
+function setupMap(){
+ const map=$('responseMap'),select=$('mapLocation');
+ locations.forEach((loc,i)=>{
+  const opt=document.createElement('option');opt.value=loc.name;opt.textContent=loc.name;select.appendChild(opt);
+  const category=loc.station?'station':(/rural|farm|open land/i.test(loc.type+' '+loc.name)?'rural':(/business|public safety|recreation|trailer|landmark/i.test(loc.type)?'business':(/roadway/i.test(loc.type)?'roadway':'residence')));
+  const pin=document.createElement('button');pin.type='button';pin.className='map-pin '+category;
+  pin.style.left=loc.x+'%';pin.style.top=loc.y+'%';pin.title=loc.name+' — '+loc.address+' · '+loc.street;pin.setAttribute('aria-label','Select '+loc.name);
+  pin.addEventListener('click',()=>chooseLocation(loc.name));map.appendChild(pin);
+ });
+ select.addEventListener('change',()=>chooseLocation(select.value));
+ $('clearMapSelection').addEventListener('click',()=>chooseLocation(''));
+ renderAddressDirectory();
+ renderLocationPicker();
+ $('locationSearch').addEventListener('input',renderLocationPicker);
+}
+
+function renderLocationPicker(){
+ const host=$('locationPickerList'); if(!host)return;
+ const q=($('locationSearch').value||'').trim().toLowerCase();
+ const filtered=locations.filter(loc=>[loc.name,loc.address,loc.street,loc.type].join(' ').toLowerCase().includes(q));
+ host.innerHTML=filtered.map(loc=>`<button type="button" class="location-choice ${selectedLocation&&selectedLocation.name===loc.name?'selected':''}" data-pick-location="${escapeHTML(loc.name)}"><span class="pick-type">${escapeHTML(loc.type)}</span><strong>${escapeHTML(loc.name)}</strong><small>${escapeHTML(loc.address)} · ${escapeHTML(loc.street)}</small></button>`).join('') || '<div class="empty">No matching locations. Try a street name or a shorter search.</div>';
+ host.querySelectorAll('[data-pick-location]').forEach(btn=>btn.addEventListener('click',()=>chooseLocation(btn.dataset.pickLocation)));
+}
+
+function chooseLocation(name){
+ selectedLocation=locations.find(x=>x.name===name)||null;
+ $('mapLocation').value=selectedLocation?selectedLocation.name:'';
+ $('mapSelected').textContent='Next call location: '+(selectedLocation?(selectedLocation.address+' · Street/area: '+selectedLocation.street):'Random mapped location');
+ if($('pickerSelected'))$('pickerSelected').textContent=selectedLocation?'Selected for next call: '+selectedLocation.address+' · '+selectedLocation.street:'No location selected — random suitable location will be used.';
+ renderLocationPicker();
+ document.querySelectorAll('.map-pin').forEach((pin,i)=>pin.classList.toggle('selected',!!selectedLocation&&locations[i].name===selectedLocation.name));
+}
+function renderAddressDirectory(){
+ const list=locations.filter(x=>!['Roadway','Fire station'].includes(x.type));
+ $('addressDirectory').innerHTML=list.map(loc=>`<div class="address-row"><span class="address-type">${loc.type}</span><strong>${loc.address}<small style="display:block;color:var(--muted);font-size:10px;font-weight:500">Street / area: ${loc.street}</small></strong><button class="btn secondary small" data-location="${loc.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">Use for next call</button></div>`).join('');
+ document.querySelectorAll('#addressDirectory [data-location]').forEach(button=>button.addEventListener('click',()=>chooseLocation(button.getAttribute('data-location'))));
+}
+
+
+let players=3,active=[],history=[],nextId=1;
+let audioContext=null,autoTimer=null,nextAutoAt=0,autoRemaining=0,autoEnabled=true;
+const $=id=>document.getElementById(id);
+// Split the long dashboard into focused pages while preserving all existing controls.
+(function setupCadPages(){
+ const main=$('cadMain'); if(!main || main.dataset.pagesReady) return; main.dataset.pagesReady='1';
+ const children=Array.from(main.children); const groups={dashboard:[0,2],personnel:[1],map:[3,4],radio:[5,6],incidents:[7,8]};
+ Object.entries(groups).forEach(([name,indices])=>{
+  const page=document.createElement('div');page.className='page-view'+(name==='dashboard'?' active':'');page.dataset.pageView=name;
+  const heading=document.createElement('div');heading.className='page-heading';
+  const labels={dashboard:'Station 51 Overview',personnel:'Personnel Management',map:'Response Map & Address Directory',radio:'Radio Communications & Dispatch Settings',incidents:'Active Calls & Incident History'};
+  heading.innerHTML=`<h2>${labels[name]}</h2><span class="statuspill">STATION 51 · ${name.toUpperCase()}</span>`;page.appendChild(heading);
+  indices.forEach(i=>{if(children[i])page.appendChild(children[i])});main.appendChild(page);
+ });
+ document.querySelectorAll('.nav-tab').forEach(btn=>btn.addEventListener('click',()=>{
+  const target=btn.dataset.page;document.querySelectorAll('.nav-tab').forEach(b=>b.classList.toggle('active',b===btn));
+  document.querySelectorAll('.page-view').forEach(v=>v.classList.toggle('active',v.dataset.pageView===target));
+  window.scrollTo({top:0,behavior:'smooth'});
+ }));
+})();
+// Station 51 accounts are registered locally per browser/device.
+const ACTIVE_USER_IDS = ['5100','5101','5102','5103','5104','5105','5106','5107','5108','5109','5110',...Array.from({length:10},(_,i)=>String(5120+i)),...Array.from({length:10},(_,i)=>String(5130+i)),...Array.from({length:10},(_,i)=>String(5140+i)),...Array.from({length:10},(_,i)=>String(5150+i))];
+const USER_ROLES = Object.fromEntries(ACTIVE_USER_IDS.map(id=>[id,({
+ '5100':'Fire Chief',
+ '5101':'Assistant Chief',
+ '5102':'Battalion Chief · Shift A',
+ '5103':'Battalion Chief · Shift A',
+ '5104':'Battalion Chief · Shift B',
+ '5105':'Battalion Chief · Shift B',
+ '5106':'Battalion Chief · Shift C',
+ '5107':'Fire Investigation Unit (FIU)',
+ '5108':'Fire Investigation Unit (FIU)',
+ '5109':'Fire Investigation Unit (FIU)',
+ '5110':'Fire Investigation Unit (FIU)'
+}[id] || (id.startsWith('512')?'Lieutenant':id.startsWith('513')?'Engineer':id.startsWith('514')?'Senior Firefighter':'Firefighter'))]));
+const ACCOUNT_STORAGE_KEY='station51_personnel_accounts_v1';
+let personnelAccounts={};
+try{personnelAccounts=JSON.parse(localStorage.getItem(ACCOUNT_STORAGE_KEY)||'{}')||{}}catch(e){personnelAccounts={}}
+let signedInUser = '', signedInUsername='Dispatch';
+const isChief=()=>true;
+const RADIO_STORAGE_KEY = 'station51_radio_log_v1';
+let radioMessages = [];
+try { radioMessages = JSON.parse(localStorage.getItem(RADIO_STORAGE_KEY) || '[]'); if (!Array.isArray(radioMessages)) radioMessages = []; } catch(e) { radioMessages = []; }
+const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function renderRadio(){
+ const log=$('radioLog'); if(!log)return;
+ log.innerHTML=radioMessages.length?radioMessages.slice(-60).reverse().map(m=>`<div class="radio-msg ${m.kind==='dispatch'?'dispatch':''}"><div class="radio-meta">${escapeHTML(m.time)} · ${escapeHTML(m.channel)} · ${escapeHTML(m.sender)}</div>${escapeHTML(m.text)}</div>`).join(''):'<div class="sub">No radio traffic yet.</div>';
+ $('radioMessageCount').textContent=`${radioMessages.length} transmission${radioMessages.length===1?'':'s'}`;
+ $('radioChannelLabel').textContent=$('radioChannel').value;
+}
+function transmitRadio(textValue, kind='user', sender='Dispatch'){
+ const text=textValue.trim(); if(!text)return;
+ radioMessages.push({time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}),channel:$('radioChannel').value,sender:sender||'CAD',text,kind});
+ radioMessages=radioMessages.slice(-150);
+ try{localStorage.setItem(RADIO_STORAGE_KEY,JSON.stringify(radioMessages))}catch(e){}
+ renderRadio();
+}
+function applyRolePermissions(){
+ const chief=true;
+ $('generate').style.display='';
+ $('clearHistory').style.display='';
+ $('reset').style.display='';
+ $('autoEnabled').disabled=false;$('autoToggle').disabled=false;$('resetTimer').disabled=false;
+}
+// Chief-controlled personnel assignments; saved on this browser/device.
+const APPARATUS_OPTIONS=['','Engine 51','Truck 51','Squad 51','Medic 51'];
+function accountFor(id){return personnelAccounts[id]||(personnelAccounts[id]={username:'',password:''});}
+function selectedQualifications(){return [...document.querySelectorAll('.qual-check:checked')].map(el=>el.value);}
+function renderPersonnelAdmin(){
+ const panel=$('personnelAdminPanel'); if(!panel)return;
+ panel.style.display=isChief()?'block':'none'; if(!isChief())return;
+ const select=$('assignPersonnel'),current=select.value;
+ select.innerHTML=ACTIVE_USER_IDS.filter(id=>id!=='5100').map(id=>`<option value="${id}">${id} · ${USER_ROLES[id]}${personnelAccounts[id]?.username?' · '+escapeHTML(personnelAccounts[id].username):' · Not registered'}</option>`).join('');
+ if(current && ACTIVE_USER_IDS.includes(current))select.value=current;
+ $('personnelCount').textContent=`${ACTIVE_USER_IDS.length-1} personnel IDs`;
+ loadPersonnelAssignment();renderPersonnelRoster();
+}
+function renderPersonnelRoster(){
+ const q=($('rosterSearch')?.value||'').trim().toLowerCase();
+ $('personnelRoster').innerHTML=ACTIVE_USER_IDS.filter(id=>id!=='5100').filter(id=>{
+  const a=personnelAccounts[id]||{};return [id,USER_ROLES[id],a.username,a.shiftAssignment,a.assignedApparatus,a.operationalRole,...(a.qualifications||[])].join(' ').toLowerCase().includes(q);
+ }).map(id=>{
+  const a=personnelAccounts[id]||{},quals=(a.qualifications||[]).join(', ')||'None listed';
+  return `<div class="roster-item"><strong>${id} · ${USER_ROLES[id]}</strong><small><span class="roster-rank">${escapeHTML(a.operationalRole||'General Firefighter')}</span><br>${escapeHTML(a.username||'Account not registered')}<br>Shift: ${escapeHTML(a.shiftAssignment||'Unassigned')}<br>Apparatus: ${escapeHTML(a.assignedApparatus||'Unassigned')}<br>Qualifications: ${escapeHTML(quals)}</small></div>`;
+ }).join('')||'<div class="sub">No personnel match that search.</div>';
+}
+function loadPersonnelAssignment(){
+ const id=$('assignPersonnel').value,a=personnelAccounts[id]||{};
+ $('assignShift').value=a.shiftAssignment||'';$('assignApparatus').value=a.assignedApparatus||'';$('assignRole').value=a.operationalRole||'';
+ document.querySelectorAll('.qual-check').forEach(el=>el.checked=(a.qualifications||[]).includes(el.value));
+ $('assignmentSaveStatus').textContent=`Editing ${id} · ${USER_ROLES[id]||''}`;
+}
+$('assignPersonnel').addEventListener('change',loadPersonnelAssignment);
+$('rosterSearch').addEventListener('input',renderPersonnelRoster);
+$('savePersonnelAssignment').addEventListener('click',()=>{
+ if(!isChief())return;
+ const id=$('assignPersonnel').value;if(!id)return;
+ const a=accountFor(id);a.shiftAssignment=$('assignShift').value;a.assignedApparatus=$('assignApparatus').value;a.operationalRole=$('assignRole').value;
+ a.qualifications=selectedQualifications();
+ try{localStorage.setItem(ACCOUNT_STORAGE_KEY,JSON.stringify(personnelAccounts));$('assignmentSaveStatus').textContent=`Saved assignments for ${id}.`;renderPersonnelAdmin();$('assignPersonnel').value=id;loadPersonnelAssignment();}
+ catch(e){$('assignmentSaveStatus').textContent='Could not save assignments in this browser.';}
+});
+$('radioSend').addEventListener('click',()=>{if(!$('radioMessage').value.trim())return;transmitRadio($('radioMessage').value);$('radioMessage').value='';$('radioMessage').focus()});
+$('radioMessage').addEventListener('keydown',e=>{if(e.key==='Enter')$('radioSend').click()});
+$('radioChannel').addEventListener('change',renderRadio);
+let speechRecognition=null,voiceListening=false;
+function speakRadio(text){
+ if(!('speechSynthesis' in window)){ $('voiceStatus').textContent='Voice playback is not supported in this browser.';return; }
+ try{window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-CA';utterance.rate=0.95;utterance.onend=()=>$('voiceStatus').textContent='Playback finished.';utterance.onerror=()=>$('voiceStatus').textContent='Playback failed. Check your browser audio settings.';window.speechSynthesis.speak(utterance);}
+ catch(err){$('voiceStatus').textContent='Could not start radio playback: '+err.message;}
+}
+$('radioMic').addEventListener('click',()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('voiceStatus').textContent='Voice-to-text is not available in this browser. Use current Chrome or Edge, or type the message.';return;}
+ if(voiceListening&&speechRecognition){try{speechRecognition.stop()}catch(e){} }
+ try{
+  speechRecognition=new SR();speechRecognition.lang='en-CA';speechRecognition.interimResults=true;speechRecognition.continuous=false;speechRecognition.maxAlternatives=1;
+  let finalTranscript='';
+  speechRecognition.onstart=()=>{voiceListening=true;$('voiceStatus').textContent='Listening… speak clearly, then pause.';$('radioMic').textContent='🎙 Listening…';};
+  speechRecognition.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalTranscript+=t;else interim+=t;}$('radioMessage').value=(finalTranscript+interim).trim();$('voiceStatus').textContent=finalTranscript?'Voice message captured. Press Transmit to send.':'Hearing: '+interim;};
+  speechRecognition.onerror=e=>{$('voiceStatus').textContent='Microphone error: '+e.error+'. Check microphone permission and use the page over HTTPS or localhost.';};
+  speechRecognition.onend=()=>{voiceListening=false;$('radioMic').textContent='🎙 Talk to radio';if($('radioMessage').value.trim())$('voiceStatus').textContent='Voice message ready. Review it and press Transmit.';};
+  speechRecognition.start();
+ }catch(err){voiceListening=false;$('radioMic').textContent='🎙 Talk to radio';$('voiceStatus').textContent='Could not start microphone: '+err.message+'. Check browser permission and HTTPS/localhost.';}
+});
+$('radioStopVoice').addEventListener('click',()=>{if(speechRecognition){try{speechRecognition.stop()}catch(e){}}voiceListening=false;$('radioMic').textContent='🎙 Talk to radio';$('voiceStatus').textContent='Voice listening stopped.';});
+$('radioSpeakLatest').addEventListener('click',()=>{if(!radioMessages.length){$('voiceStatus').textContent='There are no radio messages to play.';return;}const m=radioMessages[radioMessages.length-1];speakRadio(`${m.sender} on ${m.channel}: ${m.text}`);});
+
+
+
+function busyUnits(){return new Set(active.filter(x=>x.status!=='Scene Clear').flatMap(x=>x.units))}
+function freeUnits(){let busy=busyUnits();return apparatus.filter(u=>u.inService!==false&&!busy.has(u.name))}
+function toggleUnitService(name){
+ let unit=apparatus.find(u=>u.name===name);if(!unit)return;
+ if(busyUnits().has(name)){alert(name+' is assigned to an active incident. Mark the incident Scene Clear before taking it out of service.');return}
+ unit.inService=unit.inService===false;
+ render();
+}
+function render(){
+ $('playerCount').textContent=players;$('players').value=players;
+ let capacity=Math.min(players,4);$('capacity').textContent=capacity+' unit'+(capacity===1?'':'s');
+ $('capacityNote').textContent=players===0?'No personnel online — calls cannot be dispatched.':players>=4?'All four apparatus can be staffed.':'Dispatch limited by online personnel.';
+ $('activeCount').textContent=active.length;$('historyCount').textContent=history.length;
+ let busy=busyUnits();
+ let inServiceCount=apparatus.filter(u=>u.inService!==false).length;
+ $('unitGrid').innerHTML=apparatus.map(u=>{
+  let assigned=busy.has(u.name),out=u.inService===false;
+  let state=assigned?'Assigned to incident':(out?'Out of service':'In service');
+  let action=out?'Return to service':'Take out of service';
+  let actionClass=out?'success-soft':'danger-soft';
+  return `<div class="unit ${assigned?'busy':''} ${out?'out-service':''}">
+   <strong>${u.name}</strong><span>${u.kind}</span>
+   <div class="unitstate">${state}</div>
+   <span class="service-note">${assigned?'Clear the incident before changing service status.':(out?'Unavailable for dispatch and additional-unit requests.':'Available for dispatch when personnel are assigned.')}</span>
+   <div class="unit-actions"><button class="btn small ${actionClass}" onclick="toggleUnitService('${u.name}')" ${assigned?'disabled title="Unit is assigned to an active incident"':''}>${action}</button></div>
+  </div>`;
+ }).join('');
+ $('capacityNote').textContent=players===0?'No personnel online — calls cannot be dispatched.':inServiceCount===0?'All apparatus are out of service.':players===1?`${inServiceCount} of 4 apparatus in service · single-person staffing: low-priority calls only.`:`${inServiceCount} of 4 apparatus in service · dispatch limited by ${players} online personnel.`;
+ $('incidentList').innerHTML=active.length?active.map(c=>`<article class="incident ${c.level}"><div class="inc-head"><h3>${c.type}</h3><span class="tag ${c.level}">${c.priority}</span></div><div class="meta">INCIDENT #${String(c.id).padStart(3,'0')} · ${c.address||c.place}</div>
+<div class="statuspill">${c.status || 'Dispatched'}</div>${!(c.responders||[]).length&&c.createdAtISO?`<div class="sub" style="margin-top:5px">County auto-clear in ${Math.max(0,Math.ceil((60*60*1000-(Date.now()-Date.parse(c.createdAtISO)))/60000))} min if nobody responds.</div>`:''}
+<div class="responders"><strong>CREW STATUS</strong>${(c.responders||[]).length?c.responders.map(r=>`<div class="responder-row"><span><strong>${r.id==='Volunteer responder'?'Volunteer responder':'Responder'}</strong> · ${r.status}</span><span class="responder-time">${r.updatedAt||''}</span></div>`).join(''):'<div class="responder-row">No responders have updated their status yet.</div>'}</div><div class="status-timeline"><strong>INCIDENT ACTIVITY</strong>${(c.events||[]).slice().reverse().map(e=>`<div>${e.time} — ${e.text}</div>`).join('')||'<div>Call created and dispatched.</div>'}</div>
+<div class="details" style="margin-top:10px"><strong>DISPATCH TO:</strong> ${c.address||c.place}<br><strong>STREET / AREA:</strong> ${c.street||"See mapped location"}<br>${c.dispatchNote?`<div class="note" style="margin-top:8px">${c.dispatchNote}</div>`:''}${c.desc}</div>
+<div class="details" style="margin-top:8px"><strong>Initial caller statement:</strong> ${c.callerInfo || 'Information is limited at this time.'}</div>
+<div class="call-detail-grid">
+ <div class="call-detail"><label>Call received</label><strong>${c.receivedAt||c.createdAt||'—'}</strong></div>
+ <div class="call-detail"><label>Reporting party</label><strong>${c.reportingParty||'Caller not identified'}</strong></div>
+ <div class="call-detail"><label>People / occupants</label><strong>${c.people||'Unknown at dispatch'}</strong></div>
+ <div class="call-detail"><label>Conditions reported</label><strong>${c.conditions||'Further size-up required'}</strong></div>
+ <div class="call-detail"><label>Known hazards</label><strong>${c.hazards||'None confirmed; use caution'}</strong></div>
+ <div class="call-detail"><label>Access / staging</label><strong>${c.access||'Approach carefully; confirm access on arrival'}</strong></div>
+ <div class="call-detail"><label>Weather / environment</label><strong>${c.environment||'Not confirmed by caller'}</strong></div>
+ <div class="call-detail"><label>Dispatch notes</label><strong>${c.dispatchNote||'No additional dispatch notes'}</strong></div>
+</div>
+<div class="call-briefing"><h4>Dispatcher briefing</h4><p>${c.briefing||'Respond, assess conditions on arrival, provide an initial size-up, and advise command of any additional resources required.'}</p></div>
+<div class="assigned">ASSIGNED UNITS: ${c.units.join(' · ')}</div>
+<div class="incident-workflow">
+ <button class="btn secondary small" onclick="copyDispatch(${c.id})">Copy dispatch</button>
+ <button class="btn enroute small" onclick="markResponderStatus(${c.id},'En Route')" ${c.status==='Scene Clear'?'disabled':''}>I'm En Route</button>
+ <button class="btn secondary small" onclick="markResponderStatus(${c.id},'On Scene')" ${c.status==='Scene Clear'?'disabled':''}>I'm On Scene</button>
+ <select aria-label="Select additional unit" id="extra-${c.id}"><option value="">Request additional unit…</option>${freeUnits().map(u=>`<option value="${u.name}">${u.name}</option>`).join('')}</select>
+ <button class="btn secondary small" onclick="requestUnit(${c.id})">Request unit</button>
+ <button class="btn secondary small" onclick="markSceneClear(${c.id})" ${c.status==='Scene Clear'?'disabled':''}>Scene clear</button>
+</div>
+<div class="reportbox">
+ <label for="report-${c.id}">Incident report / crew notes</label>
+ <textarea id="report-${c.id}" oninput="updateReportDraft(${c.id},this.value)" placeholder="Record what happened, actions taken in the roleplay, patient / property outcome, units involved, and any follow-up…">${(c.report||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea>
+ <div class="incident-workflow">
+  <button class="btn secondary small" onclick="saveReport(${c.id})">Save report</button>
+  <span class="reportstate" id="report-state-${c.id}">${c.reportSaved?'Report saved':'Not yet saved'}</span>
+  <button class="btn small" onclick="completeCall(${c.id})" ${c.status==='Scene Clear'?'':'disabled'}>Close incident</button>
+ </div>
+</div>
+<div class="inc-foot"><span class="sub">${c.units.length} unit${c.units.length===1?'':'s'} assigned · ${c.units.length} currently committed</span></div></article>`).join(''):'<div class="empty">No active incidents. Generate a call when your crew is ready.</div>';
+ $('historyList').innerHTML=history.length?history.slice(0,12).map(c=>`<div class="historyitem"><div style="flex:1"><strong>${c.type}</strong><br><span>${c.address||c.place} · #${String(c.id).padStart(3,'0')}</span><details style="margin-top:7px;color:var(--muted)"><summary style="cursor:pointer">View incident report</summary><div style="padding:8px 0;color:var(--text)">Status: ${c.status}<br>${c.closeReason?'Closure: '+c.closeReason+'<br>':''}Responders: ${(c.responders||[]).map(r=>(r.id==='Volunteer responder'?'Volunteer responder':'Responder')+' — '+r.status+' ('+(r.updatedAt||'time unavailable')+')').join('; ')||'None'}<br>Activity: ${(c.events||[]).map(e=>e.time+' — '+e.text).join('; ')||'No activity recorded'}<br>Units: ${c.units.join(', ')}<br>Street / area: ${c.street||'—'}<br>Caller info: ${c.callerInfo||'—'}<br>Report: ${c.report||'No report filed.'}</div></details></div><span>Closed</span></div>`).join(''):'<div class="sub">Completed calls will appear here.</div>';
+}
+
+function addIncidentEvent(incident,text){
+ if(!incident.events)incident.events=[];
+ incident.events.push({time:new Date().toLocaleTimeString(),text});
+}
+function refreshIncidentStatus(incident){
+ if(incident.status==='Scene Clear')return;
+ const crew=incident.responders||[];
+ if(crew.some(r=>r.status==='On Scene'))incident.status='On Scene';
+ else if(crew.some(r=>r.status==='En Route'))incident.status='En Route';
+ else incident.status='Dispatched';
+}
+function markResponderStatus(incidentId,status){
+ const incident=active.find(c=>c.id===incidentId);
+ if(!incident){alert('That incident is no longer active.');return}
+ if(incident.status==='Scene Clear'){alert('This incident has already been marked Scene Clear.');return}
+ if(!['En Route','On Scene'].includes(status))return;
+ if(!incident.responders)incident.responders=[];
+ const anonymousId='Volunteer responder';
+ const existing=incident.responders.find(r=>r.id===anonymousId);
+ if(existing && existing.status===status){alert(`A volunteer has already marked ${status} for this incident.`);return}
+ if(existing && existing.status==='On Scene' && status==='En Route'){alert('The volunteer response is already marked On Scene.');return}
+ const now=new Date();
+ if(existing){existing.status=status;existing.updatedAt=now.toLocaleTimeString();existing.updatedAtISO=now.toISOString()}
+ else incident.responders.push({id:anonymousId,status,updatedAt:now.toLocaleTimeString(),updatedAtISO:now.toISOString()});
+ addIncidentEvent(incident,`Volunteer responder marked ${status}`);
+ refreshIncidentStatus(incident);
+ render();
+}
+function setPlayers(v){players=Math.max(0,Math.min(12,Number(v)||0));render()}
+function buildCallDetails(call,loc){
+ const profiles={
+  'Residential Structure Fire':{reportingParty:['Resident at the address','Neighbour across the street','Passing motorist'],people:['Occupancy unknown; caller cannot confirm everyone is out','Two adults reportedly outside; other occupants unconfirmed','Caller reports one person may still be inside — not confirmed'],conditions:['Smoke reportedly visible from a window or eaves','Caller reports visible flame from the rear of the structure','Smoke alarm sounding with smoke reported indoors'],hazards:['Possible occupants inside; utilities not confirmed','Attached garage / nearby exposures possible','Smoke conditions; electrical and gas services unknown'],access:['Use the main driveway; keep access clear for responding units','Caller will meet crews at the street','Access route not confirmed; check address signage'],briefing:'Structure fire response. Confirm building occupancy, visible fire/smoke conditions, exposures, and safe access. Provide an arrival report and request additional resources through command as needed.'},
+  'Residential Fire Alarm':{reportingParty:['Homeowner','Neighbour','Alarm monitoring service'],people:['Occupant status not confirmed','Residents reportedly evacuating','No occupants seen by caller'],conditions:['Audible alarm; no smoke or flame confirmed','Alarm sounding intermittently','Caller reports alarm panel indication only'],hazards:['Cause unknown; treat alarm as unverified','Possible smoke or CO condition not ruled out','No hazards confirmed at dispatch'],access:['Meet homeowner at front entrance','Alarm panel location unknown','Driveway access reported clear'],briefing:'Investigate the alarm activation. Confirm whether there is smoke, fire, or an emergency condition before treating the call as false alarm.'},
+  'Commercial Fire Alarm':{reportingParty:['Employee','Security staff','Alarm monitoring service'],people:['Staff beginning evacuation; headcount unknown','Public may still be inside','Occupancy not confirmed'],conditions:['Building alarm active; fire not confirmed','Alarm panel zone not yet identified','No visible smoke reported from outside'],hazards:['Public occupancy; internal conditions unknown','Commercial electrical / mechanical equipment','No specific hazards confirmed'],access:['Use marked customer entrance unless directed otherwise','Staff may meet crews outside','Keep fire lanes and entrances clear'],briefing:'Commercial alarm investigation. Establish the alarm zone, confirm evacuation and occupant accountability, and check for visible smoke or other signs of fire.'},
+  'Smoke Investigation':{reportingParty:['Resident','Business employee','Passing caller'],people:['Occupants believed to be inside','Staff investigating from a safe location','Number of people unknown'],conditions:['Odour of smoke; source unknown','Light haze reportedly visible','Smoke reported outside near the property'],hazards:['Unknown source; possible concealed fire','Ventilation / electrical equipment may be involved','No hazards confirmed'],access:['Caller can identify the area on arrival','Use normal public access; avoid blocking entrances','Exact source location not established'],briefing:'Investigate the reported smoke or burning odour. Identify the source, check for extension or concealed fire, and update command with findings.'},
+  'Vehicle Fire':{reportingParty:['Passing motorist','Vehicle owner','Nearby business employee'],people:['Vehicle occupants reportedly clear','Occupant status unknown','One person reported nearby; involvement unknown'],conditions:['Smoke from engine compartment','Flames reportedly visible from vehicle','Vehicle stopped near roadway / parking area'],hazards:['Fuel, traffic, and hot vehicle components','Vehicle make and fuel type unknown','Nearby vehicles or structures may be exposed'],access:['Approach from a safe direction; watch traffic','Caller reports vehicle near parking entrance','Exact vehicle position to be confirmed'],briefing:'Vehicle fire response. Confirm vehicle location, occupant status, fire involvement, traffic exposure, and any nearby exposures.'},
+  'Motor Vehicle Collision':{reportingParty:['Passing motorist','Involved driver','Nearby resident'],people:['Number of occupants unknown; injuries unconfirmed','Two vehicles reported; patient count unknown','Caller reports possible injury; details limited'],conditions:['Collision blocking part of roadway','Vehicles stopped on shoulder','Roadway obstruction reported; damage unknown'],hazards:['Moving traffic and possible fluid leaks','Vehicle stability and electrical hazards unknown','Weather and road conditions may affect access'],access:['Approach with traffic caution; exact lane unknown','Keep roadway access open for incoming units','Caller will identify collision location'],briefing:'Collision response. Confirm exact location, traffic hazards, number of vehicles and patients, and whether EMS or additional resources are required.'},
+  'Brush / Field Fire':{reportingParty:['Nearby landowner','Passing motorist','Farm worker'],people:['No people reported near the fire','People in the area not confirmed','Caller is at a safe distance'],conditions:['Small area of smoke reported','Flames visible in grass or brush','Fire size and direction of spread unknown'],hazards:['Wind and changing fire behaviour','Nearby structures, crops, or equipment','Terrain and water access unknown'],access:['Use farm lane if accessible; confirm ground conditions','Approach from roadway and identify safe access','Exact access point to be confirmed'],briefing:'Outdoor fire response. Assess fire size, wind and spread, exposures, access, and water supply. Advise command if the incident is growing.'},
+  'Medical Assist':{reportingParty:['Family member','Bystander','EMS requesting assistance'],people:['One patient reported; details limited','Patient count and condition unknown','Caller reports one person needs assistance'],conditions:['Medical complaint not specified','Patient reportedly conscious; not clinically confirmed','EMS has requested assistance at the location'],hazards:['Patient information is private and limited','Scene safety not confirmed','No hazards reported by caller'],access:['Caller will direct crews to the patient','Use main entrance; access details limited','Meet EMS at the entrance if requested'],briefing:'Medical assistance call. Coordinate with EMS, confirm scene safety, and provide only the assistance appropriate to the crew’s role and training.'},
+  'Gas Odour Investigation':{reportingParty:['Resident','Business employee','Property manager'],people:['Occupants reportedly leaving the area','Occupancy unknown','Staff / residents may be nearby'],conditions:['Gas-like odour reported; source unknown','Odour strongest near a utility or appliance — unconfirmed','No visible fire reported'],hazards:['Potential flammable or hazardous atmosphere','Ignition sources and utilities unknown','Do not assume the area is safe'],access:['Caller reports people moving outside','Approach cautiously and follow department procedures','Exact source location not established'],briefing:'Gas odour investigation. Treat the report cautiously, assess from a safe position, and follow department procedures for isolation, evacuation, and specialist notifications.'},
+  'CO Alarm':{reportingParty:['Resident','Building staff','Alarm monitoring service'],people:['Occupants reportedly outside','Occupant status unknown','Possible exposure reported; symptoms not specified'],conditions:['CO alarm sounding; readings unavailable','Alarm activated more than once','No readings or source confirmed by caller'],hazards:['Potential carbon monoxide exposure','Appliances and ventilation systems not assessed','Symptoms and exposure duration unknown'],access:['Meet occupants outside if possible','Do not assume interior is safe','Access details to be confirmed on arrival'],briefing:'CO alarm response. Confirm occupants are accounted for, assess scene safety using department procedures, and coordinate with EMS or specialist resources as required.'},
+  'Outdoor Fire / Dumpster':{reportingParty:['Business employee','Passing caller','Property manager'],people:['No injuries reported; not confirmed','People nearby unknown','Staff reportedly moving away from area'],conditions:['Smoke from outdoor container','Small flames reported; size unknown','Fire reported near a building or waste area'],hazards:['Nearby structures, vehicles, and stored materials','Contents of container unknown','Smoke exposure and wind direction unknown'],access:['Use service lane if clear','Keep public away from the immediate area','Exact container location to be confirmed'],briefing:'Outdoor fire response. Confirm contents, fire size, nearby exposures, and safe access. Check for extension to structures or surrounding materials.'},
+  'Public Assist':{reportingParty:['Resident','Community staff','Bystander'],people:['One person requesting assistance','Number of people unknown','No injury details provided'],conditions:['Nature of assistance not fully described','Caller requests help at the listed location','Further details expected on arrival'],hazards:['Scene safety not confirmed','No specific hazards reported','Check for traffic, environmental, or access concerns'],access:['Caller will meet crew at the entrance','Use public entrance where available','Access instructions not provided'],briefing:'Public assistance call. Confirm the request and scene safety on arrival, provide appropriate assistance, and advise dispatch when clear.'}
+ };
+ const p=profiles[call.type]||{};const pick=k=>{const a=p[k]||[];return a.length?a[Math.floor(Math.random()*a.length)]:'Not confirmed at dispatch'};
+ return {receivedAt:new Date().toLocaleTimeString(),reportingParty:pick('reportingParty'),people:pick('people'),conditions:pick('conditions'),hazards:pick('hazards'),access:pick('access'),environment:['Weather not provided by caller','Daylight / visibility to be assessed on arrival','Road and ground conditions not confirmed'][Math.floor(Math.random()*3)],briefing:p.briefing||'Respond, assess conditions, provide an initial size-up, and advise command of additional resource needs.'};
+}
+
+// Browser notifications are a first-stage convenience feature. They work only
+// while this CAD page is open; shared/background push requires a hosted backend.
+async function enableStationNotifications(){
+ const status=$('notificationStatus');
+ if(!('Notification' in window)){status.textContent='This browser does not support desktop notifications.';return}
+ try{
+  const permission=await Notification.requestPermission();
+  status.textContent=permission==='granted'?'Notifications enabled on this device. Keep this page open for call alerts.':permission==='denied'?'Notifications are blocked in this browser. Change the site permission in browser settings.':'Notification permission was not granted.';
+ }catch(e){status.textContent='Could not request notification permission in this browser.'}
+}
+function notifyDispatch(c){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ try{
+  const n=new Notification('🚨 STATION 51 DISPATCH · '+c.type,{body:`${c.priority} priority\n${c.address||c.place}\nAssigned: ${c.units.join(', ')}`,tag:'station51-call-'+c.id,renotify:true});
+  n.onclick=()=>{window.focus();n.close()};
+ }catch(e){/* Browser may suppress notifications in unsupported contexts. */}
+}
+$('enableNotifications')?.addEventListener('click',enableStationNotifications);
+$('testNotification')?.addEventListener('click',()=>{
+ if(!('Notification' in window)){ $('notificationStatus').textContent='Notifications are not supported by this browser.';return; }
+ if(Notification.permission==='granted')new Notification('🚨 STATION 51 TEST ALERT',{body:'Phone and computer notifications are working in this browser.'});
+ else enableStationNotifications();
+});
+if('Notification' in window && Notification.permission==='granted')$('notificationStatus').textContent='Notifications are enabled on this device.';
+
+const DISCORD_WEBHOOK_KEY='station51_discord_webhook_v1';
+function getDiscordWebhook(){return localStorage.getItem(DISCORD_WEBHOOK_KEY)||'';}
+function setDiscordStatus(message){const el=$('discordStatus');if(el)el.textContent=message;}
+async function postDiscord(content,embed){
+ const webhook=getDiscordWebhook();
+ if(!webhook){setDiscordStatus('No webhook saved. Calls will still generate in the CAD.');return false;}
+ try{
+  const payload={content:content||'',allowed_mentions:{parse:[]}};
+  if(embed)payload.embeds=[embed];
+  const response=await fetch(webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!response.ok)throw new Error('Discord returned HTTP '+response.status);
+  setDiscordStatus('Connected · latest Discord message sent.');return true;
+ }catch(err){setDiscordStatus('Discord send failed: '+err.message+'. Check the webhook URL and internet connection.');return false;}
+}
+function incidentEmbed(c,kind='dispatch'){
+ const colour=kind==='county'?0x7d8793:(c.level==='high'?0xd83b36:c.level==='low'?0x69a9e8:0xe6aa45);
+ const title=kind==='county'?'COUNTY HANDLED · STATION 51 RELEASED':'🚨 STATION 51 DISPATCH';
+ const description=kind==='county'?'No Station 51 personnel acknowledged this incident within 1 hour. County units have taken care of the incident; Station 51 call has been cleared from active dispatch.':(c.briefing||c.desc||'Respond as assigned.');
+ return {title,description,color:colour,fields:[
+  {name:'Incident',value:'#'+String(c.id).padStart(3,'0')+' · '+c.type,inline:true},
+  {name:'Priority',value:String(c.priority||'Routine'),inline:true},
+  {name:'Location',value:String(c.address||c.place||'Location not listed'),inline:false},
+  {name:'Assigned units',value:(c.units||[]).join(', ')||'None',inline:true},
+  {name:'Caller information',value:String(c.callerInfo||'Details pending').slice(0,1024),inline:false}
+ ],footer:{text:'Plymouth Township Fire Company · Roleplay simulation'},timestamp:new Date().toISOString()};
+}
+async function sendIncidentToDiscord(c){
+ const ok=await postDiscord('',incidentEmbed(c,'dispatch'));
+ if(ok){c.discordPosted=true;addIncidentEvent(c,'Dispatch automatically posted to Discord.');}
+}
+async function sendCountyClosureToDiscord(c){
+ await postDiscord('',incidentEmbed(c,'county'));
+}
+function closeUnansweredIncidents(){
+ const now=Date.now();let changed=false;
+ for(let i=active.length-1;i>=0;i--){
+  const c=active[i];
+  if(c.status==='Scene Clear'||(c.responders||[]).length>0)continue;
+  const created=Date.parse(c.createdAtISO||'');
+  if(!created||now-created<60*60*1000)continue;
+  c.status='County Handled';c.closedAt=new Date().toLocaleTimeString();c.closedAtISO=new Date().toISOString();
+  c.closeReason='No Station 51 personnel responded within 1 hour. County units took care of the incident.';
+  addIncidentEvent(c,'No Station 51 response within 1 hour. County took care of the incident; call removed from active incidents.');
+  active.splice(i,1);history.unshift(c);changed=true;
+  sendCountyClosureToDiscord(c);
+ }
+ if(changed)render();
+}
+$('saveDiscordWebhook')?.addEventListener('click',()=>{
+ const value=$('discordWebhook').value.trim();
+ if(value && !/^https:\/\/discord(?:app)?\.com\/api\/webhooks\/\d+\/[A-Za-z0-9._-]+/.test(value)){setDiscordStatus('That does not look like a valid Discord webhook URL.');return;}
+ if(value)localStorage.setItem(DISCORD_WEBHOOK_KEY,value);else localStorage.removeItem(DISCORD_WEBHOOK_KEY);
+ $('discordWebhook').value=value;setDiscordStatus(value?'Webhook saved in this browser. Send a test message to verify it.':'Webhook removed.');
+});
+$('testDiscordWebhook')?.addEventListener('click',async()=>{
+ const value=$('discordWebhook').value.trim();
+ if(value)localStorage.setItem(DISCORD_WEBHOOK_KEY,value);
+ if(!getDiscordWebhook()){setDiscordStatus('Paste and save a webhook URL first.');return;}
+ setDiscordStatus('Sending test message…');
+ await postDiscord('🧪 **STATION 51 TEST** — Discord dispatch connection is working. This is a roleplay simulation.');
+});
+if($('discordWebhook'))$('discordWebhook').value=getDiscordWebhook();
+if(getDiscordWebhook())setDiscordStatus('Webhook saved in this browser. Send a test message to verify it.');
+setInterval(closeUnansweredIncidents,15000);
+
+function generateCall(source='manual'){
+ if(players===0){alert('Set at least one player online before dispatching a call.');return}
+ let available=freeUnits(),capacity=Math.min(players,4,available.length);
+ if(capacity===0){alert(apparatus.every(u=>u.inService===false)?'All apparatus are out of service. Return at least one unit to service before dispatching.':'No apparatus are currently available. Check unit service status or clear an active incident.');return}
+ // Single-person staffing: generate low-priority calls only.
+ // Higher-risk incidents are held until at least two personnel are online.
+ let eligible=calls.filter(c=>c.min<=capacity && (players===1 ? c.level==='low' : true));
+ if(eligible.length===0){alert(players===1?'Only low-priority calls are available with one person online.':'No calls currently match the available staffing.');return}
+ let call=eligible[Math.floor(Math.random()*eligible.length)];
+ // Match the incident to a realistic property category: residential calls never land at businesses.
+ let dispatchLocations=locations.filter(x=>!x.station && (!call.locationTypes || call.locationTypes.includes(x.type)));
+ if(dispatchLocations.length===0){alert('No mapped locations match this call type. Add a suitable location before dispatching.');return}
+ let loc=(selectedLocation && dispatchLocations.some(x=>x.name===selectedLocation.name))?selectedLocation:dispatchLocations[Math.floor(Math.random()*dispatchLocations.length)];
+ // If Medic 51 is specifically Out of Service, Engine 51 covers the medical assignment.
+ // Do not substitute for a Medic that is simply busy on another incident.
+ const medicUnit=apparatus.find(u=>u.name==='Medic 51');
+ const medicOutOfService=!!medicUnit && medicUnit.inService===false;
+ const dispatchPlan=call.units.map(name=>{
+  if(name==='Medic 51' && medicOutOfService) return 'Engine 51';
+  return name;
+ });
+ // Remove duplicates (e.g. calls that already assign Engine 51 as well as Medic 51).
+ const uniquePlan=[...new Set(dispatchPlan)];
+ let chosen=uniquePlan.filter(n=>available.some(u=>u.name===n)).slice(0,capacity);
+ if(chosen.length===0){alert('No suitable apparatus are available for this call. Check unit service status or clear an active incident.');return}
+ let extraInfo={
+  "House Fire":["Caller reports smoke visible from the front of the home. Occupancy is unknown; dispatch has no confirmation of injuries.","A neighbour called after noticing smoke. The caller is waiting nearby to provide an update.","Caller reports an alarm sounding and smoke inside the residence. Further details are not available."],
+  "Fire Alarm":["The alarm panel has activated. Building staff are checking the affected area; no fire has been confirmed.","A staff member reports the alarm is sounding throughout the building. Occupant status is being checked."],
+  "Commercial Building Fire":["A caller reports smoke from a business unit. Employees may still be inside; exact conditions are unconfirmed.","Several callers report an active fire alarm and visible smoke near the storefront."],
+  "Vehicle Fire":["Caller reports smoke coming from a parked vehicle. Vehicle occupants are believed to be clear.","A passerby reports flames or heavy smoke from a vehicle in the lot. No injuries confirmed."],
+  "Brush Fire":["Caller reports a small outdoor fire. Wind and spread conditions have not been confirmed.","Smoke is visible from a nearby wooded area; caller cannot estimate the size."],
+  "Smoke Investigation":["Employees report a smoke smell inside the business. No visible flames have been reported.","A customer called after noticing haze near the back of the building."],
+  "Medical Assist":["Caller requests fire department assistance for a medical incident. Patient details are limited.","EMS has requested assistance. Further patient information will be provided on arrival."],
+  "Motor Vehicle Collision":["Caller reports a collision involving multiple vehicles. Injuries are unknown.","A passerby reports traffic is slowed following a collision. Patient count is unconfirmed."],
+  "Gas Odour Investigation":["Occupants report an unusual odour. The source has not been identified.","Staff report an odour inside the building and have requested the fire department."],
+  "CO Alarm":["An alarm is sounding inside the building. Occupants have requested assistance; exposure details are unknown.","A resident reports a carbon monoxide alarm activation. Additional information is pending."],
+  "Dumpster Fire":["Caller reports smoke from an outdoor waste container. No nearby building involvement reported.","A passerby noticed a small fire near the shopping plaza waste area."],
+  "Water Rescue":["Caller reports a person in difficulty in the water. Exact conditions are unknown.","A witness has requested emergency assistance near the water. Further details are pending."]
+};
+let options=extraInfo[call.type]||["Caller information is limited. Updates will be provided as crews arrive."];
+let c={...call,...buildCallDetails(call,loc),place:loc.name,address:loc.address,street:loc.street,id:Date.now(),units:chosen,status:'Dispatched',callerInfo:options[Math.floor(Math.random()*options.length)],report:'',reportSaved:false,createdAt:new Date().toLocaleTimeString(),createdAtISO:new Date().toISOString(),events:[]};
+ c.events.push({time:c.createdAt,text:'Call created and units dispatched: '+chosen.join(', ')});
+ if(medicOutOfService && call.units.includes('Medic 51') && chosen.includes('Engine 51')){
+  c.events.push({time:c.createdAt,text:'Medic 51 is OUT OF SERVICE — Engine 51 assigned as the medical-call response unit.'});
+  c.dispatchNote='Medic 51 is Out of Service. Engine 51 is covering the medical response.';
+ }
+ active.unshift(c);transmitRadio(`New call: ${c.type} at ${c.address||c.place}. Assigned: ${c.units.join(', ')}.`,'dispatch','DISPATCH');render();
+ if($('tonesEnabled').checked) playDispatchTone(c);
+ notifyDispatch(c);
+ sendIncidentToDiscord(c);
+}
+async function copyDispatch(id){
+ const c=active.find(x=>x.id===id);if(!c)return;
+ const message=`🚨 STATION 51 DISPATCH\nIncident #${String(c.id).padStart(3,'0')} · ${c.type}\nPriority: ${c.priority}\nLocation: ${c.address||c.place}\nUnits: ${c.units.join(', ')}\nCaller: ${c.callerInfo||'Details pending'}\n\n${c.briefing||c.desc}`;
+ try{await navigator.clipboard.writeText(message);alert('Dispatch details copied. Paste them into your roleplay Discord dispatch channel.')}catch(e){window.prompt('Copy this dispatch message:',message)}
+}
+function markOnScene(id){markResponderStatus(id,'On Scene')}
+function requestUnit(id){
+ let c=active.find(x=>x.id===id);if(!c)return;
+ let select=$('extra-'+id),name=select&&select.value;
+ if(!name){alert('Choose an available unit to request.');return}
+ if(c.units.includes(name)){alert(name+' is already assigned to this incident.');return}
+ if(c.units.length>=Math.min(players,4)){alert('There are not enough online personnel to staff another unit. Increase the player count or free up a unit first.');return}
+ if(!freeUnits().some(u=>u.name===name)){alert(name+' is not currently available.');render();return}
+ c.units.push(name);c.unitRequests=(c.unitRequests||[]).concat(name);render();
+}
+function markSceneClear(id){
+ let c=active.find(x=>x.id===id);if(!c)return;
+ if(c.status==='Scene Clear')return;
+ c.status='Scene Clear';c.sceneClearAt=new Date().toLocaleTimeString();
+ addIncidentEvent(c,'Incident marked Scene Clear by dispatch');
+ render();
+}
+function updateReportDraft(id,value){let c=active.find(x=>x.id===id);if(!c)return;c.report=value;c.reportSaved=false;let state=$('report-state-'+id);if(state)state.textContent='Unsaved changes'}
+function saveReport(id){
+ let c=active.find(x=>x.id===id);if(!c)return;
+ let field=$('report-'+id);c.report=field?field.value.trim():'';
+ c.reportSaved=true;
+ let state=$('report-state-'+id);if(state)state.textContent='Report saved · '+new Date().toLocaleTimeString();
+}
+function completeCall(id){
+ let i=active.findIndex(c=>c.id===id);if(i<0)return;
+ let c=active[i];
+ if(c.status!=='Scene Clear'){alert('Mark the incident Scene Clear before closing it.');return}
+ if(!c.reportSaved){if(!confirm('The report has not been saved. Close this incident without a saved report?'))return}
+ active.splice(i,1);c.closedAt=new Date().toLocaleTimeString();history.unshift(c);render()
+}
+$('players').addEventListener('input',e=>setPlayers(e.target.value));
+$('minus').onclick=()=>setPlayers(players-1);$('plus').onclick=()=>setPlayers(players+1);
+$('generate').onclick=()=>generateCall('manual');
+$('clearHistory').onclick=()=>{history=[];render()};
+$('reset').onclick=()=>{if(confirm('Reset all active calls, history and player count?')){players=3;active=[];history=[];nextId=1;render();resetAutoTimer()}};
+function ensureAudio(){
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Web Audio is not supported');if(!audioContext)audioContext=new AC();if(audioContext.state==='suspended')audioContext.resume();$('audioStatus').textContent='Audio ready. Dispatch tones are enabled.';return true}
+ catch(e){$('audioStatus').textContent='Audio could not start in this browser.';return false}
+}
+function tone(freq,start,duration,volume=.075){
+ if(!audioContext)return;const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,audioContext.currentTime+start);gain.gain.setValueAtTime(.0001,audioContext.currentTime+start);gain.gain.exponentialRampToValueAtTime(volume,audioContext.currentTime+start+.025);gain.gain.setValueAtTime(volume,audioContext.currentTime+start+Math.max(.04,duration-.06));gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+start+duration);osc.connect(gain);gain.connect(audioContext.destination);osc.start(audioContext.currentTime+start);osc.stop(audioContext.currentTime+start+duration+.02)
+}
+function playFireTone(){if(!ensureAudio())return;[0,0.42,0.84].forEach((t,i)=>tone(i%2?660:880,t,.27));}
+function playMedicTone(){if(!ensureAudio())return;[0,0.22,0.55,0.77].forEach((t,i)=>tone(i%2?740:520,t,.16));}
+function playDispatchTone(call){let medical=/medical|medic|CO Alarm/i.test(call.type);medical?playMedicTone():playFireTone()}
+function resetAutoTimer(){clearInterval(autoTimer);let mins=6+Math.floor(Math.random()*19);autoRemaining=mins*60;nextAutoAt=Date.now()+autoRemaining*1000;updateAutoDisplay();if(autoEnabled)startAutoClock()}
+function startAutoClock(){clearInterval(autoTimer);autoTimer=setInterval(()=>{if(!autoEnabled)return;autoRemaining=Math.max(0,Math.ceil((nextAutoAt-Date.now())/1000));if(autoRemaining<=0){generateCall('automatic');resetAutoTimer()}else updateAutoDisplay()},1000)}
+function updateAutoDisplay(){const cd=$('countdown');if(cd)cd.textContent='';$('autoStatus').textContent=autoEnabled?'Automatic calls are enabled. Dispatch timing is unpredictable.':'Automatic call generation is paused.';$('autoToggle').textContent=autoEnabled?'Pause auto calls':'Resume auto calls'}
+$('autoEnabled').addEventListener('change',e=>{autoEnabled=e.target.checked;if(autoEnabled){if(!autoRemaining)resetAutoTimer();else{nextAutoAt=Date.now()+autoRemaining*1000;startAutoClock()}}else{autoRemaining=Math.max(0,Math.ceil((nextAutoAt-Date.now())/1000));clearInterval(autoTimer)}updateAutoDisplay()});
+$('autoToggle').onclick=()=>{$('autoEnabled').checked=!$('autoEnabled').checked;$('autoEnabled').dispatchEvent(new Event('change'))};
+$('resetTimer').onclick=resetAutoTimer;
+$('enableAudio').onclick=ensureAudio;$('testFire').onclick=playFireTone;$('testMedic').onclick=playMedicTone;
+setupMap();render();renderRadio();resetAutoTimer();
+
+// STATION 51 CLOUD SYNC — shared roleplay incidents across browsers/devices.
+// The publishable key is intended for browser use; access is controlled by the
+// Supabase table policies configured for this roleplay-only project.
+const STATION51_SUPABASE_URL = 'https://tykogbbpuixbrdmqakgn.supabase.co';
+const STATION51_SUPABASE_KEY = 'sb_publishable_yThf0eDJCFpWxcmO7_q32A_8iNHuzWX';
+let station51Supabase = null;
+let station51CloudReady = false;
+let station51ApplyingRemote = false;
+let station51SyncTimer = null;
+let station51RealtimeChannel = null;
+
+function setCloudStatus(message, good=false){
+ const status=document.querySelector('header .status');
+ if(status){status.innerHTML=`<span class="dot"></span> ${escapeHTML(message)}`;status.style.color=good?'#8fe0a8':'#f1c27d';}
+}
+function cloudIncidentRow(c){
+ const created=c.createdAtISO||new Date().toISOString();
+ return {
+  incident_number:String(c.id).padStart(3,'0'),
+  call_type:String(c.type||'Unspecified call'),
+  location:String(c.address||c.place||'Location not listed'),
+  district:'Plymouth Township',
+  priority:String(c.priority||'Normal'),
+  details:JSON.stringify(c),
+  units_requested:Array.isArray(c.units)?c.units:[],
+  status:String(c.status||'Active'),
+  created_at:created,
+  expires_at:new Date(Date.parse(created)+60*60*1000).toISOString(),
+  updated_at:new Date().toISOString()
+ };
+}
+function queueStation51CloudSync(){
+ if(!station51CloudReady||station51ApplyingRemote)return;
+ clearTimeout(station51SyncTimer);
+ station51SyncTimer=setTimeout(syncStation51Snapshot,450);
+}
+async function syncStation51Snapshot(){
+ if(!station51Supabase||!station51CloudReady||station51ApplyingRemote)return;
+ const all=[...active,...history];
+ if(!all.length)return;
+ const rows=all.map(cloudIncidentRow);
+ const {error}=await station51Supabase.from('incidents').upsert(rows,{onConflict:'incident_number'});
+ if(error){setCloudStatus('CLOUD SYNC ERROR · '+error.message);return;}
+ setCloudStatus('STATION 51 CLOUD CONNECTED · LIVE SYNC',true);
+}
+async function loadStation51CloudIncidents(){
+ if(!station51Supabase)return;
+ const {data,error}=await station51Supabase.from('incidents').select('*').order('created_at',{ascending:false});
+ if(error){setCloudStatus('CLOUD LOAD ERROR · '+error.message);return;}
+ station51ApplyingRemote=true;
+ try{
+  const loaded=(data||[]).map(row=>{
+   let item={};
+   try{item=JSON.parse(row.details||'{}')||{};}catch(e){item={};}
+   const numericId=Number(row.incident_number);
+   item.id=Number.isFinite(numericId)?numericId:Date.parse(row.created_at);
+   item.type=item.type||row.call_type;
+   item.address=item.address||row.location;
+   item.priority=item.priority||row.priority;
+   item.units=Array.isArray(item.units)?item.units:(row.units_requested||[]);
+   item.status=item.status||row.status;
+   item.createdAtISO=item.createdAtISO||row.created_at;
+   item.events=Array.isArray(item.events)?item.events:[];
+   item.responders=Array.isArray(item.responders)?item.responders:[];
+   return item;
+  });
+  active=loaded.filter(c=>!['County Handled','Closed','Completed'].includes(c.status));
+  history=loaded.filter(c=>['County Handled','Closed','Completed'].includes(c.status));
+  nextId=Math.max(1,...loaded.map(c=>(Number(c.id)||0)+1));
+  render();
+ }finally{station51ApplyingRemote=false;}
+}
+async function startStation51Cloud(){
+ if(!window.supabase||!window.supabase.createClient){setCloudStatus('SUPABASE LIBRARY DID NOT LOAD');return;}
+ station51Supabase=window.supabase.createClient(STATION51_SUPABASE_URL,STATION51_SUPABASE_KEY);
+ setCloudStatus('CONNECTING TO STATION 51 CLOUD…');
+ await loadStation51CloudIncidents();
+ station51CloudReady=true;
+ station51RealtimeChannel=station51Supabase.channel('station51-incidents-live')
+  .on('postgres_changes',{event:'*',schema:'public',table:'incidents'},()=>loadStation51CloudIncidents())
+  .subscribe((state)=>{if(state==='SUBSCRIBED')setCloudStatus('STATION 51 CLOUD CONNECTED · LIVE SYNC',true);});
+ await syncStation51Snapshot();
+}
+// Every successful UI render schedules a shared database update.
+const station51OriginalRender=render;
+render=function(){station51OriginalRender();queueStation51CloudSync();};
+
+// Supabase Authentication: members sign in with name, email and password.
+let station51AuthStarted = false;
+function authMessage(message, isError=true){
+ const el=document.getElementById('authMessage'); if(el){el.textContent=message;el.style.color=isError?'#ffb6a8':'#8fe0a8';}
+}
+function showAuthGate(show){
+ document.getElementById('authGate').classList.toggle('auth-hidden',!show);
+ document.getElementById('cadMain').classList.toggle('auth-hidden',show);
+ document.getElementById('mainNav').classList.toggle('auth-hidden',show);
+ document.getElementById('authSignOut').style.display=show?'none':'inline-flex';
+}
+async function refreshStation51Session(session){
+ if(session){
+  const {data:profile}=await station51Supabase.from('profiles').select('full_name,role,approved').eq('id',session.user.id).maybeSingle();
+  if(!profile || !profile.approved){
+   await station51Supabase.auth.signOut();
+   showAuthGate(true);authMessage('Your account is registered but is awaiting administrator approval.');return;
+  }
+  document.getElementById('signedInLabel').textContent=(profile.full_name||session.user.email)+(profile.role==='admin'?' · ADMIN':'');
+  showAuthGate(false);
+  if(!station51AuthStarted){station51AuthStarted=true;await startStation51Cloud();}
+ }else{
+  station51AuthStarted=false;
+  document.getElementById('signedInLabel').textContent='';
+  showAuthGate(true);
+ }
+}
+async function runAuthAction(kind){
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ const fullName=document.getElementById('authName').value.trim();
+ if(!email||!password){authMessage('Enter your email and password.');return;}
+ if(password.length<8){authMessage('Use a password with at least 8 characters.');return;}
+ authMessage('Please wait…',false);
+ if(kind==='signup'){
+  if(!fullName){authMessage('Enter your full name.');return;}
+  const {data,error}=await station51Supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+  if(error){authMessage(error.message);return;}
+  if(data.session){await refreshStation51Session(data.session);}
+  else authMessage('Registration submitted. Check your email if confirmation is enabled. An administrator must approve your account.',false);
+ }else{
+  const {data,error}=await station51Supabase.auth.signInWithPassword({email,password});
+  if(error){authMessage(error.message);return;}
+  await refreshStation51Session(data.session);
+ }
+}
+document.getElementById('authSignIn').addEventListener('click',()=>runAuthAction('signin'));
+document.getElementById('authSignUp').addEventListener('click',()=>runAuthAction('signup'));
+document.getElementById('authSignOut').addEventListener('click',async()=>{await station51Supabase.auth.signOut();});
+station51Supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshStation51Session(session),0);});
+station51Supabase.auth.getSession().then(({data})=>refreshStation51Session(data.session));
+
+</script>
+</body>
+</html>
